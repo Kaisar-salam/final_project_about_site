@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Погода с советами</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Общие стили и фон */
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: rgba(255 255 255 / 0.9);
+      padding: 20px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.8rem;
+      color: #3a3a3a;
+      box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 30px;
+      padding: 40px 20px;
+      flex-wrap: wrap;
+      max-width: 1100px;
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+
+    /* Виджет погоды */
+    iframe {
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgb(0 0 0 / 0.15);
+      border: none;
+      width: 380px;
+      height: 470px;
+      flex-shrink: 0;
+      background-color: white;
+    }
+
+    /* Таблица советов */
+    .advice-table {
+      background: rgba(255 255 255 / 0.95);
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgb(0 0 0 / 0.1);
+      padding: 20px 30px;
+      max-width: 360px;
+      width: 100%;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #2c3e50;
+    }
+
+    .advice-table h2 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      font-weight: 700;
+      color: #1a2a47;
+      text-align: center;
+    }
+
+    .advice-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .advice-table th,
+    .advice-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #ddd;
+      vertical-align: top;
+    }
+
+    .advice-table th {
+      background-color: #f0f6fc;
+      color: #3b5998;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .advice-table tbody tr:hover {
+      background-color: #e1f0ff;
+      cursor: default;
+      transition: background-color 0.3s ease;
+    }
+
+    .icon {
+      width: 20px;
+      display: inline-block;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    /* Иконки с помощью Emoji для простоты */
+    .hot::before {
+      content: "🔥";
+    }
+
+    .cold::before {
+      content: "❄️";
+    }
+
+    .windy::before {
+      content: "💨";
+    }
+
+    .rainy::before {
+      content: "🌧️";
+    }
+
+    /* Адаптив */
+    @media (max-width: 800px) {
+      main {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+      }
+      iframe, .advice-table {
+        max-width: 90vw;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>Погода и полезные советы</header>
+  <main>
+    <iframe
+      src="https://www.meteoblue.com/en/weather/widget/daily?geoloc=detect&days=7&tempunit=CELSIUS&windunit=KILOMETER_PER_HOUR&precipunit=MILLIMETER&coloured=coloured&pictoicon=1&maxtemperature=1&mintemperature=1&windspeed=1&windgust=1&winddirection=1&uv=1&humidity=1&precipitation=1&precipitationprobability=1&spot=1&pressure=1&layout=light"
+      frameborder="0" scrolling="no" allowtransparency="true"
+      sandbox="allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+
+    <section class="advice-table" aria-label="Полезные советы по погоде">
+      <h2>Советы по погоде</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Условие</th>
+            <th>Советы</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="icon hot"></span>Жарко</td>
+            <td>Пейте больше воды, избегайте прямого солнца, носите лёгкую одежду и солнцезащитные очки.</td>
+          </tr>
+          <tr>
+            <td><span class="icon cold"></span>Холодно</td>
+            <td>Одевайтесь слоями, используйте тёплые перчатки и шапку, избегайте длительного пребывания на улице.</td>
+          </tr>
+          <tr>
+            <td><span class="icon windy"></span>Ветрено</td>
+            <td>Защищайте лицо и глаза от ветра, носите ветровку и при необходимости избегайте открытых пространств.</td>
+          </tr>
+          <tr>
+            <td><span class="icon rainy"></span>Дождь</td>
+            <td>Берите с собой зонт или дождевик, носите водонепроницаемую обувь и избегайте луж.</td>
+          </tr>
+          <tr>
+            <td><span class="icon">🌞</span>Солнечно</td>
+            <td>Используйте солнцезащитный крем, носите шляпу и солнечные очки, ограничивайте время на солнце в полдень.</td>
+          </tr>
+          <tr>
+            <td><span class="icon">🌫️</span>Туман</td>
+            <td>Будьте осторожны на дороге, используйте светлую одежду и дополнительные источники света при движении.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

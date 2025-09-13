@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>Данные с рандомом</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 6px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Рандомные данные с сервера</h1>
+
+    <canvas id="myChart" width="2000" height="1500"></canvas>
+
+    <h2>Таблица данных</h2>
+    <table id="dataTable">
+        <thead>
+            <tr>
+                <th>Время</th>
+                <th>Значение</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Здесь будут строки -->
+        </tbody>
+    </table>
+
+    <script>
+        const ctx = document.getElementById('myChart').getContext('2d');
+        const chartData = {
+            labels: [],
+            datasets: [{
+                label: 'Значение',
+                data: [],
+                borderColor: 'blue',
+                backgroundColor: 'lightblue',
+                fill: false,
+                tension: 0.1
+            }]
+        };
+
+        const myChart = new Chart(ctx, {
+            type: 'line',
+            data: chartData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { display: true, title: { display: true, text: 'Время' } },
+                    y: { display: true, min: 20, max: 40, title: { display: true, text: 'Значение' } }
+                }
+            }
+        });
+
+        function addData(timestamp, value) {
+            chartData.labels.push(timestamp);
+            chartData.datasets[0].data.push(value);
+            myChart.update();
+
+            // Добавляем в таблицу
+            const tbody = document.getElementById('dataTable').querySelector('tbody');
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${timestamp}</td><td>${value.toFixed(2)}</td>`;
+            tbody.appendChild(tr);
+        }
+
+        async function fetchData() {
+            try {
+                const response = await fetch('/data');
+                const data = await response.json();
+                addData(data.timestamp, data.value);
+            } catch (err) {
+                console.error('Ошибка получения данных:', err);
+            }
+        }
+
+        // Загружаем сразу при открытии
+        fetchData();
+
+        // Каждые 1 минуты (60000 мс) обновляем
+        setInterval(fetchData, 60000);
+    </script>
+</body>
+</html>

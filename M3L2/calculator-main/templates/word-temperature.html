@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Умная температура</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #e8f5e9;
+      color: #2e7d32;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+    h1 { margin-bottom: 10px; }
+    .container {
+      width: 100%;
+      max-width: 500px;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 128, 0, 0.1);
+    }
+    label { font-weight: bold; }
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border: 1px solid #c8e6c9;
+      border-radius: 8px;
+      outline: none;
+    }
+    button {
+      background-color: #66bb6a;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background-color 0.2s;
+      margin: 5px;
+    }
+    button:hover { background-color: #4caf50; }
+    .pair-list { margin-top: 20px; }
+    .pair-item {
+      padding: 10px;
+      margin-bottom: 10px;
+      background-color: #f1f8e9;
+      border-radius: 6px;
+      border-left: 5px solid #81c784;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pair-text { font-size: 16px; }
+    #arduinoMessage {
+      margin-top: 15px;
+      padding: 10px;
+      background-color: #c8e6c9;
+      color: #1b5e20;
+      border-radius: 8px;
+      display: none;
+      text-align: center;
+      font-weight: bold;
+      animation: fadein 0.3s ease-in;
+    }
+    @keyframes fadein {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🌱 Умная температура</h1>
+  <div class="container">
+    <label for="desiredTemp">Желаемая температура (°C):</label>
+    <input type="number" id="desiredTemp" placeholder="Например, 22" />
+
+    <label>Создать связь (слово - температура):</label>
+    <input type="text" id="wordInput" placeholder="Слово (например, комфорт)" />
+    <input type="number" id="degreeInput" placeholder="Температура (например, 24)" />
+    <div>
+      <button onclick="addPair()">Создать связь</button>
+      <button onclick="startVoice()">🎤 Озвучить</button>
+    </div>
+
+    <div class="pair-list" id="pairList"></div>
+
+    <div id="arduinoMessage">Отправлено в Arduino для обработки ✅</div>
+  </div>
+
+  <script>
+    const tempInput = document.getElementById('desiredTemp');
+    const wordInput = document.getElementById('wordInput');
+    const degreeInput = document.getElementById('degreeInput');
+    const pairList = document.getElementById('pairList');
+    const arduinoMessage = document.getElementById('arduinoMessage');
+
+    
+    window.onload = function () {
+      const savedTemp = localStorage.getItem('desiredTemp');
+      const savedPairs = JSON.parse(localStorage.getItem('wordPairs')) || [];
+      if (savedTemp) {
+        tempInput.value = savedTemp;
+      }
+      renderPairs(savedPairs);
+    };
+
+    
+    tempInput.addEventListener('change', () => {
+      localStorage.setItem('desiredTemp', tempInput.value);
+    });
+
+    function addPair(word, degree) {
+      const w = (word || wordInput.value).trim();
+      const d = (degree || degreeInput.value).trim();
+      if (!w || !d) return;
+
+      const pairs = JSON.parse(localStorage.getItem('wordPairs')) || [];
+      pairs.push({ word: w, degree: d });
+      localStorage.setItem('wordPairs', JSON.stringify(pairs));
+
+      wordInput.value = '';
+      degreeInput.value = '';
+      renderPairs(pairs);
+      showArduinoMessage();
+    }
+
+    function usePair(degree) {
+      tempInput.value = degree;
+      localStorage.setItem('desiredTemp', degree);
+      showArduinoMessage();
+    }
+
+    function showArduinoMessage() {
+      arduinoMessage.style.display = 'block';
+      setTimeout(() => {
+        arduinoMessage.style.display = 'none';
+      }, 2000);
+    }
+
+    function renderPairs(pairs) {
+      pairList.innerHTML = '';
+      pairs.forEach((pair, index) => {
+        const div = document.createElement('div');
+        div.className = 'pair-item';
+
+        const text = document.createElement('div');
+        text.className = 'pair-text';
+        text.textContent = `${pair.word} - ${pair.degree}°C`;
+
+        const button = document.createElement('button');
+        button.textContent = 'Использовать';
+        button.onclick = () => usePair(pair.degree);
+
+        div.appendChild(text);
+        div.appendChild(button);
+        pairList.appendChild(div);
+      });
+    }
+
+    // 🎤 Озвучивание через Web Speech API
+    function startVoice() {
+      if (!('webkitSpeechRecognition' in window)) {
+        alert("Ваш браузер не поддерживает голосовое распознавание");
+        return;
+      }
+
+      const recognition = new webkitSpeechRecognition();
+      recognition.lang = "ru-RU";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.start();
+
+      recognition.onresult = function(event) {
+        const transcript = event.results[0][0].transcript;
+        console.log("Распознано:", transcript);
+
+        // Попробуем разделить слово и число
+        const parts = transcript.split(" ");
+        let word = parts[0];
+        let degree = parts.find(p => !isNaN(parseInt(p)));
+
+        if (word && degree) {
+          addPair(word, degree);
+        } else {
+          alert("Не удалось распознать формат. Скажите, например: 'дом 23'");
+        }
+      };
+
+      recognition.onerror = function(event) {
+        alert("Ошибка распознавания: " + event.error);
+      };
+    }
+  </script>
+</body>
+</html>

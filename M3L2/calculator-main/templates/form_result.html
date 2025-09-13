@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Информация о пользователе</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            line-height: 1.5;
+            background-color: #fff;
+            color: #272727;
+        }
+
+        .main {
+            padding: 50px 30px 100px;
+        }
+
+        .main__title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #0EB07C;
+        }
+
+        .main__rez {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: flex-start;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            padding: 30px;
+            border: 1px solid #EB8028;
+            border-radius: 20px;
+            background-color: #f9f9f9;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .main__rez p {
+            margin: 0;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+            width: 100%;
+        }
+
+        .main__rez p:last-child {
+            border-bottom: none;
+        }
+
+        span.label {
+            font-weight: bold;
+            color: #EB8028;
+        }
+
+        .confirmation {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-size: 20px;
+            color: #333;
+        }
+
+        .submit-button {
+            display: block;
+            margin: 0 auto 30px;
+            padding: 12px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            background-color: #0EB07C;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        .submit-button:hover {
+            background-color: #0a8d64;
+        }
+
+        /* Новый стиль для кнопки "Секрет" */
+        .secret-button {
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 20px;
+            font-weight: 700;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 8px 15px rgba(255, 75, 43, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            letter-spacing: 1.2px;
+            user-select: none;
+        }
+
+        .secret-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 25px rgba(255, 75, 43, 0.6);
+        }
+
+        /* Центрируем форму с кнопкой секрет */
+        form.confirmation {
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        /* Сообщение об отправке */
+        #message {
+            display: none;
+            text-align: center;
+            font-size: 20px;
+            color: green;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <main class="main">
+        <h1 class="main__title">Информация о пользователе</h1>
+        <div class="main__rez">
+            <p><span class="label">ФИО:</span> {{name}}</p>
+            <p><span class="label">Адрес:</span> {{address}}</p>
+            <p><span class="label">Email:</span> {{email}}</p>
+            <p><span class="label">Дата:</span> {{date}}</p>
+        </div>
+
+        <div class="confirmation">
+            ✅ Вся информация верна. Вы можете отправить данные.
+        </div>
+
+        <form class="confirmation" action="{{ url_for('about') }}">
+            <button type="submit" class="secret-button">Секрет</button>
+        </form>
+
+        <button class="submit-button" onclick="showMessage()">Отправить</button>
+        <p id="message">✅ Данные успешно отправлены!</p>
+    </main>
+
+    <script>
+        function showMessage() {
+            let msg = document.getElementById("message");
+            msg.style.display = "block";
+            setTimeout(() => {
+                msg.style.display = "none";
+            }, 3000); // исчезает через 3 секунды
+        }
+    </script>
+</body>
+</html>

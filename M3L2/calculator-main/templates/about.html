@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>О геотермальной энергии</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', sans-serif;
+      background-color: #fff;
+      color: #272727;
+      line-height: 1.6;
+      font-size: 18px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0EB07C, #065f40);
+      color: white;
+      padding: 60px 30px 40px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-weight: 800;
+      font-size: 32px;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      font-size: 20px;
+      font-weight: 400;
+      max-width: 700px;
+      margin: 0 auto;
+      opacity: 0.85;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 40px auto 80px;
+      padding: 0 20px;
+    }
+
+    .content-section {
+      margin-bottom: 50px;
+      padding: 30px;
+      background-color: #f9f9f9;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(14, 176, 124, 0.15);
+      border: 1px solid #0EB07C33;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .content-section:hover {
+      box-shadow: 0 8px 25px rgba(14, 176, 124, 0.3);
+    }
+
+    h2 {
+      color: #0EB07C;
+      font-weight: 700;
+      margin-top: 0;
+      margin-bottom: 15px;
+      font-size: 24px;
+      letter-spacing: 0.5px;
+    }
+
+    p, ul {
+      color: #444;
+    }
+
+    ul {
+      padding-left: 20px;
+      list-style-type: disc;
+    }
+
+    .image-container {
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    .image-container img {
+      max-width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(14,176,124,0.25);
+      transition: transform 0.3s ease;
+      cursor: zoom-in;
+    }
+
+    .image-container img:hover {
+      transform: scale(1.05);
+      cursor: zoom-out;
+    }
+
+    .features {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 60px;
+      gap: 20px;
+      flex-wrap: wrap;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .feature-circle {
+      background: linear-gradient(135deg, #0EB07C, #065f40);
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      box-shadow: 0 6px 20px rgba(14, 176, 124, 0.4);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      padding: 20px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 18px;
+      user-select: none;
+      text-decoration: none; /* у ссылки убираем подчеркивание */
+    }
+
+    .feature-circle:hover,
+    .feature-circle:focus {
+      transform: scale(1.1);
+      box-shadow: 0 10px 35px rgba(14, 176, 124, 0.6);
+      outline: none;
+      text-decoration: none;
+    }
+
+    .feature-icon {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 15px;
+      fill: white;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2));
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 10px;
+      color: #777;
+      font-size: 14px;
+      border-top: 1px solid #ddd;
+      max-width: 720px;
+      margin: 60px auto 40px;
+    }
+
+    @media (max-width: 600px) {
+      .features {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Геотермальная энергия и её эффективность</h1>
+    <p>Использование тепла Земли для устойчивого и экологичного отопления и охлаждения.</p>
+  </header>
+
+  <main>
+    <section class="content-section">
+      <h2>Что такое геотермальная энергия?</h2>
+      <p>
+        Геотермальная энергия — это природное тепло, которое исходит из недр Земли. 
+        Эта энергия используется для отопления зданий, производства электроэнергии и других нужд.
+      </p>
+    </section>
+
+    <section class="content-section">
+      <h2>Преимущества использования геотермальной энергии</h2>
+      <ul>
+        <li>Экологичность — минимальные выбросы CO₂</li>
+        <li>Независимость от ископаемых видов топлива</li>
+        <li>Экономия на отоплении и охлаждении</li>
+        <li>Высокая надежность и стабильность источника</li>
+      </ul>
+    </section>
+
+    <div class="image-container">
+      <img 
+        src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" 
+        alt="Геотермальная электростанция" 
+        title="Геотермальная электростанция"
+      />
+      <p style="font-size:14px; color:#666; margin-top:8px;">Источник: Unsplash</p>
+    </div>
+
+    <section class="content-section">
+      <h2>Эффективность геотермальных систем</h2>
+      <p>
+        Геотермальные насосы могут обеспечить коэффициент производительности (COP) от 3 до 5, 
+        что означает, что на каждый киловатт электричества они генерируют 3-5 киловатт тепла.
+      </p>
+    </section>
+
+    <!-- Блок с тремя кругами-ссылками -->
+    <div class="features" aria-label="Дополнительные функции">
+      <a href="{{ url_for('weather') }}"  class="feature-circle" role="button" tabindex="0" aria-pressed="false" aria-label="Прогноз погоды на неделю">
+        <svg class="feature-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 12a12 12 0 0 0 0 24 10 10 0 0 1 0-20 14 14 0 0 1 14 14 14 14 0 0 1-14 14 12 12 0 0 0 0-24z" />
+          <circle cx="32" cy="32" r="8" fill="white"/>
+        </svg>
+        Прогноз погоды на неделю
+      </a>
+
+      <a href="{{ url_for('temperature_table') }}" class="feature-circle" role="button" tabindex="0" aria-pressed="false" aria-label="Таблица температурных данных">
+    <svg class="feature-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="10" y="14" width="44" height="36" stroke="white" stroke-width="3" fill="none" rx="4" ry="4"/>
+      <line x1="10" y1="24" x2="54" y2="24" stroke="white" stroke-width="3"/>
+      <line x1="22" y1="14" x2="22" y2="50" stroke="white" stroke-width="3"/>
+      <line x1="34" y1="14" x2="34" y2="50" stroke="white" stroke-width="3"/>
+      <line x1="46" y1="14" x2="46" y2="50" stroke="white" stroke-width="3"/>
+    </svg>
+    Таблица температурных данных
+  </a>
+
+  <!-- Выбор слова и температуры -->
+  <a href="{{ url_for('word_temperature') }}" class="feature-circle" role="button" tabindex="0" aria-pressed="false" aria-label="Выбор слова и температуры">
+    <svg class="feature-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M32 4l12 56-12-10-12 10z" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="32" cy="32" r="8" fill="white" />
+    </svg>
+    Выбор слова и температуры
+  </a>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 Торебек Кайсар. Все права защищены.
+  </footer>
+</body>
+</html>
